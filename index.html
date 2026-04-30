@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ERP Odoo 16 — EmpresaXXX</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ─── HERO ─── -->
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="tag">ASIX1 · 0373 Llenguatges de Marques · ERP</span>
+      <h1>Odoo <em>16</em> Community</h1>
+      <p class="hero-sub">Documentació grupal sobre la instal·lació, configuració i ús de l'ERP Odoo 16.</p>
+      <div class="authors-row">
+        <div class="chip chip-m"> Mariano &nbsp;·&nbsp; <strong>Mòdul Vendes</strong></div>
+        <div class="chip chip-a"> Arnau &nbsp;·&nbsp; <strong>Mòdul Comptabilitat</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── NAV ─── -->
+  <nav class="topnav">
+    <a href="#instalacion">01 · Instal·lació</a>
+    <a href="#activacion">02 · Activació</a>
+    <a href="#justificacion">03 · Justificació</a>
+    <a href="#configuracion">04 · Configuració</a>
+    <a href="#backup">05 · Backup</a>
+  </nav>
+
+  <main>
+
+    <!-- ══════════════════════════════════
+         01 · INSTALACIÓ ODOO
+    ══════════════════════════════════ -->
+    <section id="instalacion" class="section">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <div>
+          <h2>Instal·lació d'Odoo</h2>
+          <p class="sec-desc">Passos comuns per als dos membres del grup.</p>
+        </div>
+      </div>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="sn">1</div>
+          <div class="sb">
+            <h3>Descarregar Odoo des de la web oficial</h3>
+            <div class="img-wrap">
+              <img src="capturas/instalacion_odoo/Captura de pantalla 2026-04-30 233240.png" alt="Formulari de descàrrega" />
+              <span class="cap">Captura 1 — Formulari de descàrrega a odoo.com</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="sn">2</div>
+          <div class="sb">
+            <h3>Executar l'instal·lador</h3>
+            <div class="img-wrap">
+              <img src="capturas/instalacion_odoo/2.png" alt="Welcome to Odoo Setup" />
+              <span class="cap">Captura 2 — Pantalla d'inici de l'instal·lador</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="sn">3</div>
+          <div class="sb">
+            <h3>Seleccionar components (Odoo Server + PostgreSQL)</h3>
+            <p><!-- Explica: seleccionar "Odoo Server and PostgreSQL Server", marcar les dues caselles i clicar Next. --></p>
+            <div class="img-wrap">
+              <img src="capturas/instalacion_odoo/3.png" alt="Selecció de components" />
+              <span class="cap">Captura 3 — Selecció de components a instal·lar</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="sn">4</div>
+          <div class="sb">
+            <h3>Configurar la connexió PostgreSQL</h3>
+            <div class="img-wrap">
+              <img src="capturas/instalacion_odoo/4.png" alt="Configuració PostgreSQL" />
+              <span class="cap">Captura 4 — Paràmetres de connexió a PostgreSQL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="sn">5</div>
+          <div class="sb">
+            <h3>Instal·lació en procés</h3>
+            <div class="img-wrap">
+              <img src="capturas/instalacion_odoo/5.png" alt="Instal·lació en curs" />
+              <span class="cap">Captura 5 — Procés d'instal·lació en curs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="sn">6</div>
+          <div class="sb">
+            <h3>Crear la base de dades imortant marcar "Demo Data"</h3>
+            <p><!-- Explica: el navegador obre localhost:8069/web/database/selector. Omplir Master Password, Database Name=db_NombreAlumno, Email, Password, Language=Spanish, Country=Spain. MUY IMPORTANT: activar la casella "Demo Data". Clicar "Create database". --></p>
+            <div class="img-wrap">
+              <img src="capturas/instalacion_odoo/6.png" alt="Creació BBDD amb Demo Data" />
+              <span class="cap">Captura 6 — Creació de la BBDD amb Demo Data activat</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════
+         02 · ACTIVACIÓ MÒDULS
+    ══════════════════════════════════ -->
+    <section id="activacion" class="section alt">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <div>
+          <h2>Activació dels mòduls</h2>
+          <p class="sec-desc">Cada membre instal·la un mòdul diferent des del menú Aplicacions.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+
+        <div class="member-card card-m">
+          <div class="member-label label-m">Mariano </div>
+          <div class="steps">
+            <div class="step">
+              <div class="sn">1</div>
+              <div class="sb">
+                <h3>Instal·lar el mòdul de Vendes</h3>
+                <p>Aplicacions > cercar "Vendes" > clicar Activar > esperar que carregui.</p>
+                <div class="img-wrap">
+                  <img src="capturas/config_ventas/1.1.png" alt="Activar Vendes" />
+                  <span class="cap">Captura — Mòdul Vendes al marketplace</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="member-card card-a">
+          <div class="member-label label-a"> Arnau</div>
+          <div class="steps">
+            <div class="step">
+              <div class="sn">1</div>
+              <div class="sb">
+                <h3>Instal·lar el mòdul Comptabilitat</h3>
+                <p>Aplicacions > cercar "Contabilidad" > clicar al link directament (vina instalat de manera predefinida).</p>
+                <div class="img-wrap">
+                  <img src="capturas/config_contabilidad/1.1.png" alt="Activar Inventari" />
+                  <span class="cap">Captura — Mòdul Inventari al marketplace</span>
+                </div>
+              </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════
+         03 · JUSTIFICACIÓ
+    ══════════════════════════════════ -->
+    <section id="justificacion" class="section">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <div>
+          <h2>Justificació dels mòduls</h2>
+          <p class="sec-desc">Per què hem escollit aquests mòduls per a la nostra empresa.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+
+        <div class="member-card card-m">
+          <div class="member-label label-m">👤 Mariano — Vendes</div>
+          <p>Lo escogi porque es una de las partes más importantes de cualquier negocio. Sin ventas no hay ingresos, por lo tanto, la empresa no puede funcionar. Además, este módulo es fácil de usar y entender, lo que lo hace ideal para personas que están empezando a aprender sobre sistemas ERP.</p>
+        </div>
+
+        <div class="member-card card-a">
+          <div class="member-label label-a">Arnau — Contabiliatat</div>
+          <p>Por mi parte he escogido Contabilidad porque incluye algún apartado de Mariano. Considero que hace bastante más realista el proyecto y cohesiona todo muchísimo mas.</p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════
+         04 · CONFIGURACIÓ
+    ══════════════════════════════════ -->
+    <section id="configuracion" class="section alt">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <div>
+          <h2>Configuració dels mòduls</h2>
+          <p class="sec-desc">Configuració bàsica i demostració del funcionament de cada mòdul.</p>
+        </div>
+      </div>
+
+      <!-- ── MARIANO: VENDES ── -->
+      <div class="member-full card-m">
+        <div class="member-label label-m big-label">👤 Mariano — Mòdul Vendes</div>
+        <div class="steps">
+
+          <div class="step">
+            <div class="sn">1</div>
+            <div class="sb">
+              <h3>Configuració → Ajustos de Vendes</h3>
+              <div class="img-wrap">
+                <img src="capturas/config_ventas/1.png" alt="Ajustos Vendes" />
+                <span class="cap">Captura — Pantalla d'ajustos del mòdul Vendes</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="sn">2</div>
+            <div class="sb">
+              <h3>Opcions activades (Variants, Preus, Descomptes…)</h3>
+              <p>Aquí seleccionarem les caselles que volguem </p>
+              <div class="img-wrap">
+                <img src="capturas/config_ventas/2.png" alt="Opcions Vendes" />
+                <span class="cap">Captura — Opcions de configuració activades</span>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="sn">3</div>
+            <div class="sb">
+              <h3>Modificacions</h3>
+              <p>En facturació per exemple canviï el de la moneda i país fiscal </p>
+              <div class="img-wrap">
+                <img src="capturas/config_ventas/3.png" alt="Fitxa producte Vendes" />
+                <span class="cap">Captura — Fitxa del producte creat</span>
+              </div>
+            </div>
+          </div>
+      <!-- ── arnau contabilidad ── -->
+      <div class="member-full card-a">
+        <div class="member-label label-a big-label">Arnau - Comptabilitat</div>
+        <div class="steps">
+
+          <div class="step">
+            <div class="sn">1</div>
+            <div class="sb">
+              <h3>Seguim el link</h3>
+              <p>Ara configuraré Comptabilitat, per això entrem al següent enllaç:</p>
+              <div class="img-wrap">
+                <img src="capturas/config_contabilidad/1.png" alt="Ajustos Inventari" />
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="sn">2</div>
+            <div class="sb">
+              <h3>Dins seleccionem “Comença ara”</h3>
+              <p><!-- Explica: Inventari > Configuració > Categories de productes > Nou. Nom posat i utilitat de les categories. --></p>
+              <div class="img-wrap">
+                <img src="capturas/config_contabilidad/2.png" alt="Categoria producte" />
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="sn">3</div>
+            <div class="sb">
+              <h3>Formulari</h3>
+              <p>Ens demanarà registrar-nos amb la nostra empresa omplint el següent formulari</p>
+              <div class="img-wrap">
+                <img src="capturas/config_contabilidad/3.png" alt="Fitxa producte general" />
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="sn">4</div>
+            <div class="sb">
+              <h3>Verificació</h3>
+              <p>Per continuar sol·licitarà la verificació del correu electrònic:</p>
+              <div class="img-wrap">
+                <img src="capturas/config_contabilidad/4.png" alt="Rutes producte" />
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="sn">5</div>
+            <div class="sb">
+              <h3>Módul</h3>
+              <p>Un cop verificat ja podrem entrar al nostre mòdul.</p>
+              <div class="img-wrap">
+                <img src="capturas/config_contabilidad/5.png" alt="Ajust inventari" />
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="sn">6</div>
+            <div class="sb">
+              <h3>Ventas - Factura </h3>
+              <p>Hay varios apartados dentro del modulo, uno de ellos es la redireccion a “Ventas” el que ha hecho mi compañero Mariano, adjunto una captura de pantalla de una prueba de factura. La cual tambien se envia al correo deseado.</p>
+              <div class="img-wrap">
+                <img src="capturas/config_contabilidad/6.png" alt="Stock actualitzat" />
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="sn">7</div>
+            <div class="sb">
+              <h3>Compras</h3>
+              <p>En el Modulo tambien tienes la posibilidad de gestionar tus Compras y dejar un registro de ellas simplemente subiendo el archivo.</p>
+              <div class="img-wrap">
+                <img src="capturas/config_contabilidad/7.png" alt="Recepció esborrany" />
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="sn">8</div>
+            <div class="sb">
+              <h3>Bancs</h3>
+              <p>Por ultimo hay una seccion que es la de banco. La cual permite sincronizar la cuenta que tengas asociada</p>
+              <div class="img-wrap">
+                <img src="capturas/config_contabilidad/8.png" alt="Recepció validada" />
+              </div>
+            </div>
+          </div>
+
+        <div class="step">
+          <div class="sn">2</div>
+          <div class="sb">
+            <h3>Clicar "Backup" a la BBDD</h3>
+            <p>A la llista de BBDD apareixen els botons Backup, Duplicate i Delete. Clicar Backup.</p>
+            <div class="img-wrap">
+              <img src="capturas/backup_mariano/2.png" alt="Botó Backup" />
+              <img src="capturas/backup_arnau/2.png" alt="Botó Backup" />
+              <span class="cap">Captura 2 — Botó Backup a la llista de BBDD</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="sn">3</div>
+          <div class="sb">
+            <h3>Configurar i descarregar el backup</h3>
+            <div class="img-wrap">
+              <img src="capturas/backup_mariano/3.png" alt="Formulari backup" />
+              <img src="capturas/backup_arnau/3.png" alt="Formulari backup" />
+              <span class="cap">Captura 3 — Configuració del backup (format zip)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="sn">4</div>
+          <div class="sb">
+      </div>
+    </section>
